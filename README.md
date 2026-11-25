@@ -1,6 +1,7 @@
 [![Published on Vaadin Directory](https://img.shields.io/badge/Vaadin%20Directory-published-00b4f0.svg)](https://vaadin.com/directory/component/orgchart-add-on)
 [![Stars on vaadin.com/directory](https://img.shields.io/vaadin-directory/star/orgchart-add-on.svg)](https://vaadin.com/directory/component/orgchart-add-on)
 [![Build Status](https://jenkins.flowingcode.com/job/OrgChart-14-addon/badge/icon)](https://jenkins.flowingcode.com/job/OrgChart-14-addon/)
+[![Vaadin Directory](https://img.shields.io/vaadin-directory/v/orgchart-add-on)](https://vaadin.com/directory/component/orgchart-add-on)
 [![Javadoc](https://img.shields.io/badge/javadoc-00b4f0)](https://javadoc.flowingcode.com/artifact/com.flowingcode.vaadin.addons/orgchart-addon)
 
 # OrgChart Add-On
@@ -9,37 +10,30 @@ OrgChart Add-On is a Vaadin 14+ NPM mode integration of the library [OrgChart](h
 
 ## Features
 
-- Supported library features:
-	- data, 
-    - pan, 
-    - zoom,
-    - zoominLimit, 
-    - zoomoutLimit, 
-    - direction, 
-    - verticalDepth, 
-    - depth, 
-    - toggleSiblingsResp, 
-    - nodeTitle, 
-    - nodeContent, 
-	- nodeTemplate
-    - exportButton, 
-    - exportFilename, 
-    - exportFileextension (png & pdf)
-- Enable/disable expand/collapse feature
-- Add a chart title
-- Drag and Drop
+* Displays an organization chart from a tree of items
+* Configurable node title and content, chart direction, depth and vertical depth
+* Pan and zoom, with zoom in and zoom out limits
+* Expand and collapse nodes (can be disabled), and toggle siblings
+* Hybrid nodes, whose descendants are arranged vertically
+* Custom node templates, with access to custom item properties
+* Node styling with CSS class names
+* Chart title
+* Export to PNG or PDF, with a configurable file name
+* Drag and drop of nodes, with a listener notified when a node is moved
+* Node click listener
+* Chart edition: add children, siblings or a parent, update and remove nodes, with a listener for each change
 
 ## Supported versions
 
-Supported versions: Vaadin 14-24 (add-on version 5.x)
+Supported versions: Vaadin 14-25 (add-on version 5.x)
 
 ## Online demo
 
-Try the add-on demo at http://addonsv14.flowingcode.com/orgchart
+[Online demo here](https://addonsv25.flowingcode.com/orgchart)
 
 ## Download release
 
-Official releases at Vaadin Directory https://vaadin.com/directory/component/orgchart-add-on
+[Available in Vaadin Directory](https://vaadin.com/directory/component/orgchart-add-on)
 
 ### Maven install
 
@@ -63,40 +57,16 @@ Add the following dependencies in your pom.xml file:
 
 For SNAPSHOT versions see [here](https://maven.flowingcode.com/snapshots/).
 
-
 ## Building and running demo
 
 - git clone repository
-- mvn clean install
-- cd demo
-- mvn jetty:run
+- mvn clean install jetty:run
 
 To see the demo, navigate to http://localhost:8080/
 
 ## Release notes
 
-### Version 2.0.0
-- Initial Version. This version allows to visualize an organizational chart and exported as a png or a pdf file. 
-### Version 2.0.1
-- Drag and Drop Version. This version allows to Drag and Drop OrgChart nodes. 
-### Version 2.0.2
-- Add support for node styling (e.g. change node colors)
-### Version 2.0.3
-- Add support for [node templates](https://rawgit.com/dabeng/OrgChart/master/demo/custom-template.html)
-- Fix options chartDepth and chartVerticalDepth
-- Fix export support in IE
-- Update OrgChart library to version [2.1.3](https://github.com/dabeng/OrgChart/releases/tag/v2.1.3)
-- Update jackson-databind dependency because of security vulnerabilities [(#7)](https://github.com/FlowingCode/OrgChartAddon/issues/7)
-### Version 2.0.4
-- Add support for click events [(#4)](https://github.com/FlowingCode/OrgChartAddon/issues/4) and tooltips in orgchart nodes  [(#9)](https://github.com/FlowingCode/OrgChartAddon/issues/9)
-### Version 4.0.0
-- Initial release for Vaadin 14+ (npm mode) 
-
-## Roadmap
-
-This component is developed as a hobby with no public roadmap or any guarantees of upcoming releases. That said, the following features are planned for upcoming releases:
-
-- Edition of the organization chart 
+See [here](https://github.com/FlowingCode/OrgChartAddon/releases)
 
 ## Issue tracking
 
@@ -147,30 +117,31 @@ Hybrid Demo uses [People icons created by Creartive - Flaticon](https://www.flat
 Here is a simple example on how to try out the add-on component:
 
 ```java
-  OrgChartItem item1 = new OrgChartItem(1, "Root item", "Root Level");
-  OrgChartItem item2 = new OrgChartItem(2, "Item 2", "Level 1");
-  OrgChartItem item3 = new OrgChartItem(3, "Item 3", "Level 1");        
-  item1.setChildren(Arrays.asList(item2, item3));
-  
-  OrgChart orgChart = new OrgChart(item1);
-  orgChart.setChartTitle("A Title");
-  orgChart.setChartNodeContent("title");
-  orgChart.setChartExportButton(true);
-  orgChart.setZoom(true);
-  orgChart.setChartDraggable(true);
-  
-  // add to a layout
-  VerticalLayout layout = new VerticalLayout();
-  layout.addComponent(orgChart);
+OrgChartItem item1 = new OrgChartItem(1, "Root item", "Root Level");
+OrgChartItem item2 = new OrgChartItem(2, "Item 2", "Level 1");
+OrgChartItem item3 = new OrgChartItem(3, "Item 3", "Level 1");
+item1.setChildren(Arrays.asList(item2, item3));
+
+OrgChart orgChart = new OrgChart(item1);
+orgChart.setChartTitle("A Title");
+orgChart.setChartNodeContent("title");
+orgChart.setChartExportButton(true);
+orgChart.setChartZoom(true);
+orgChart.setChartDraggable(true);
+
+// add to a layout
+VerticalLayout layout = new VerticalLayout();
+layout.add(orgChart);
 ```
 
 ## Special configuration when using Spring
 
-By default, Vaadin Flow only includes ```com/vaadin/flow/component``` to be always scanned for UI components and views. For this reason, the addon might need to be whitelisted in order to display correctly. 
+By default, Vaadin Flow only includes `com/vaadin/flow/component` to be always scanned for UI components and views. For this reason, the add-on might need to be allowed in order to display correctly. 
 
-To do so, just add ```com.flowingcode``` to the ```vaadin.whitelisted-packages``` property in ```src/main/resources/application.properties```, like:
+To do so, just add `com.flowingcode` to the `vaadin.allowed-packages` property in `src/main/resources/application.properties`, like:
 
-```vaadin.whitelisted-packages = com.vaadin,org.vaadin,com.flowingcode```
+```
+vaadin.allowed-packages = com.vaadin,org.vaadin,dev.hilla,com.flowingcode
+```
  
-More information on Spring whitelisted configuration [here](https://vaadin.com/docs/latest/integrations/spring/configuration/#configure-the-scanning-of-packages).
-
+More information on Spring scanning configuration [here](https://vaadin.com/docs/latest/integrations/spring/configuration/#configure-the-scanning-of-packages).
