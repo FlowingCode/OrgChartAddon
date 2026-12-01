@@ -560,6 +560,7 @@
         		<maven.compiler.source>17</maven.compiler.source>
 		        <maven.compiler.target>17</maven.compiler.target>
 		        <jetty.version>11.0.12</jetty.version>
+		        <flowingcode.commons.demo.version>5.5.0</flowingcode.commons.demo.version>
 		    </properties>
 		</profile>		
 		
