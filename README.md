@@ -1,6 +1,6 @@
 [![Published on Vaadin Directory](https://img.shields.io/badge/Vaadin%20Directory-published-00b4f0.svg)](https://vaadin.com/directory/component/orgchart-add-on)
 [![Stars on vaadin.com/directory](https://img.shields.io/vaadin-directory/star/orgchart-add-on.svg)](https://vaadin.com/directory/component/orgchart-add-on)
-[![Build Status](https://jenkins.flowingcode.com/job/OrgChart-14-addon/badge/icon)](https://jenkins.flowingcode.com/job/OrgChart-14-addon/)
+[![Build Status](https://github.com/FlowingCode/OrgChartAddon/actions/workflows/maven.yml/badge.svg)](https://github.com/FlowingCode/OrgChartAddon/actions/workflows/maven.yml)
 [![Vaadin Directory](https://img.shields.io/vaadin-directory/v/orgchart-add-on)](https://vaadin.com/directory/component/orgchart-add-on)
 [![Javadoc](https://img.shields.io/badge/javadoc-00b4f0)](https://javadoc.flowingcode.com/artifact/com.flowingcode.vaadin.addons/orgchart-addon)
 
@@ -55,7 +55,7 @@ Add the following dependencies in your pom.xml file:
 </repository>
 ```
 
-For SNAPSHOT versions see [here](https://maven.flowingcode.com/snapshots/).
+SNAPSHOT versions are published to [GitHub Packages](https://github.com/FlowingCode/OrgChartAddon/packages) (`https://maven.pkg.github.com/FlowingCode/OrgChartAddon`), which requires authenticating with a GitHub token that has the `read:packages` scope.
 
 ## Building and running demo
 
