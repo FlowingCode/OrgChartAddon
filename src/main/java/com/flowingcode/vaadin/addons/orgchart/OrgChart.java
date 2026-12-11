@@ -453,7 +453,7 @@ public class OrgChart extends Div {
     }
 
     // Update the visual representation by calling the client-side method addSiblings
-    JsonValue siblingsJson = convertToJsonObj(siblings);
+    String siblingsJson = convertToJsonObj(siblings).toJson();
     this.getElement().executeJs("this.addSiblings($0, $1)", nodeId, siblingsJson);
   }
 
@@ -544,7 +544,7 @@ public class OrgChart extends Div {
     appendItemsToParent(targetNode, children);
 
     // Update the visual representation
-    JsonValue itemsJson = convertToJsonObj(children);
+    String itemsJson = convertToJsonObj(children).toJson();
     if (currentChildrenEmpty) {
       this.getElement().executeJs("this.addChildren($0, $1)", nodeId, itemsJson);
     } else {
@@ -691,7 +691,7 @@ public class OrgChart extends Div {
     this.orgChartItem = newParentItem;
 
     // Update the visual representation by calling the client-side method addParent
-    JsonValue parentJson = convertToJsonObj(newParentItem);
+    String parentJson = convertToJsonObj(newParentItem).toJson();
     this.getElement().executeJs("this.addParent($0)", parentJson);
   }
 
@@ -763,7 +763,7 @@ public class OrgChart extends Div {
       }
 
       // Call the client-side JS function to update the visual representation
-      JsonValue newDataJson = convertToJsonObj(newDataItem);
+      String newDataJson = convertToJsonObj(newDataItem).toJson();
       this.getElement().executeJs("this.updateNode($0, $1)", nodeId, newDataJson);
     } else {
       throw new IllegalArgumentException("Node not found: " + nodeId);
