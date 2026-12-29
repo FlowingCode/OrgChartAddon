@@ -2,7 +2,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.flowingcode.vaadin.addons</groupId>
 	<artifactId>orgchart-addon</artifactId>
-	<version>5.4.1-SNAPSHOT</version>
+	<version>5.4.1</version>
 	<name>OrgChart Add-on</name>
 	<description>Organizational Chart Vaadin Add-on</description>
 	<url>https://www.flowingcode.com/en/open-source/</url>
@@ -30,7 +30,7 @@
 		<url>git://github.com/FlowingCode/orgchart-addon.git</url>
 		<connection>scm:git://github.com/FlowingCode/orgchart-addon.git</connection>
 		<developerConnection>scm:git:ssh://git@github.com:/FlowingCode/orgchart-addon.git</developerConnection>
-		<tag>OrgChart add-on for Vaadin 14+</tag>
+		<tag>orgchart-addon-5.4.1</tag>
 	</scm>
 
     <developers>
