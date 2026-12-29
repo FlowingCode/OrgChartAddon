@@ -2,7 +2,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.flowingcode.vaadin.addons</groupId>
 	<artifactId>orgchart-addon</artifactId>
-	<version>5.4.2-SNAPSHOT</version>
+	<version>5.4.1-SNAPSHOT</version>
 	<name>OrgChart Add-on</name>
 	<description>Organizational Chart Vaadin Add-on</description>
 	<url>https://www.flowingcode.com/en/open-source/</url>
